@@ -1,0 +1,27 @@
+resources:
+  schemas:
+    bronze:
+      name: bronze
+      catalog_name: phantom
+      comment: Raw ingested data
+    silver:
+      name: silver
+      catalog_name: phantom
+      comment: Cleansed and validated data
+    gold:
+      name: gold
+      catalog_name: phantom
+      comment: Business-level aggregates
+  volumes:
+    landing:
+      name: landing
+      catalog_name: phantom
+      schema_name: bronze
+      volume_type: MANAGED
+      comment: Landing area for raw files
+    checkpoints:
+      name: checkpoints
+      catalog_name: phantom
+      schema_name: bronze
+      volume_type: MANAGED
+      comment: Streaming checkpoints and state
